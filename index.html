@@ -256,6 +256,41 @@
     .container { padding: 25px 20px; }
     .header h1 { font-size: 20px; }
   }
+
+  /* Hover warning tooltip for protected Google Drive button */
+  .btn-drive-warning {
+    position: relative;
+  }
+
+  .btn-drive-warning::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%) translateY(4px);
+    width: max-content;
+    max-width: 320px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #fef08a;
+    border: 1px solid #f59e0b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 50;
+  }
+
+  .btn-drive-warning:hover::after,
+  .btn-drive-warning:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 
@@ -278,7 +313,11 @@
       <div class="button-group">
         <button class="btn btn-primary" onclick="window.location.href='Drawings.html'">📁 My Mechanical Drawings</button>
         <button class="btn btn-primary" onclick="window.location.href='Structure.html'">🏗️ My Structure Designs</button>
-        <button class="btn btn-primary" onclick="window.location.href='https://drive.google.com/drive/folders/1kihP8qGY7C290KfXffUAl0sTvzO6XpWE'">🗃️ My Projects Google Drive Link</button>
+        <button
+          class="btn btn-primary btn-drive-warning"
+          data-tooltip="Warning: Please do not download any file — this is private company property. only view."
+          title="Warning: Please do not download any file — this is private company property. only view."
+          onclick="window.location.href='https://drive.google.com/drive/folders/1kihP8qGY7C290KfXffUAl0sTvzO6XpWE'">🗃️ My Projects Google Drive Link</button>
       </div>
     </div>
 
